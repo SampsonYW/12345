@@ -1,14 +1,14 @@
-# --- Godot 4 ---
-# 编辑器导入缓存 / shader cache / mono cache / global script class cache
-# 这个目录每次打开项目都会被重新生成，不要提交
+﻿# --- Godot 4 ---
+# 缂栬緫鍣ㄥ鍏ョ紦瀛?/ shader cache / mono cache / global script class cache
+# 杩欎釜鐩綍姣忔鎵撳紑椤圭洰閮戒細琚噸鏂扮敓鎴愶紝涓嶈鎻愪氦
 .godot/
 *.pck
 
-# 安卓导出生成的目录（如果做安卓导出会自动出现）
-/android/
+# 瀹夊崜瀵煎嚭鐢熸垚鐨勭洰褰曪紙濡傛灉鍋氬畨鍗撳鍑轰細鑷姩鍑虹幇锛?/android/
+/build/
 
-# --- Godot Mono / C# 相关 ---
-# 本项目 project.godot 里有 [dotnet] 段，即便目前用 GDScript，留着这些以防后续启用 C#
+# --- Godot Mono / C# 鐩稿叧 ---
+# 鏈」鐩?project.godot 閲屾湁 [dotnet] 娈碉紝鍗充究鐩墠鐢?GDScript锛岀暀鐫€杩欎簺浠ラ槻鍚庣画鍚敤 C#
 .mono/
 data_*/
 mono_crash.*.json
@@ -17,26 +17,26 @@ mono_crash.*.json
 *.csproj.user
 *.sln.DotSettings.user
 
-# --- Claude Code 状态（每个开发者本地的会话/任务/工作区） ---
+# --- Claude Code 鐘舵€侊紙姣忎釜寮€鍙戣€呮湰鍦扮殑浼氳瘽/浠诲姟/宸ヤ綔鍖猴級 ---
 .claude/
 .antigravitycli/
 .worktrees/
 
-# --- 二进制可执行文件 ---
+# --- 浜岃繘鍒跺彲鎵ц鏂囦欢 ---
 *.exe
 
-# --- 常见操作系统垃圾文件 ---
+# --- 甯歌鎿嶄綔绯荤粺鍨冨溇鏂囦欢 ---
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# --- 编辑器临时 / 备份 ---
+# --- 缂栬緫鍣ㄤ复鏃?/ 澶囦唤 ---
 *.tmp
 *.bak
 *.swp
 *~
 
-# --- 调试日志（headless 跑 godot 留下的临时文件） ---
+# --- 璋冭瘯鏃ュ織锛坔eadless 璺?godot 鐣欎笅鐨勪复鏃舵枃浠讹級 ---
 godot_*.log
 
 # --- showing notes ---
@@ -59,7 +59,7 @@ godot_*.log
 # VScode settings
 .vscode/settings.json
 
-# --- 其他可能的临时文件 ---
+# --- 鍏朵粬鍙兘鐨勪复鏃舵枃浠?---
 *.zip
 *.tar.gz
 *.7z

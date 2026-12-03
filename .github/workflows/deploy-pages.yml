@@ -1,0 +1,126 @@
+name: Deploy Two Versions to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - no-art
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.6.2"
+
+jobs:
+  build:
+    name: Build Web (main & no-art)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: src-main
+          lfs: true
+
+      - name: Checkout no-art branch
+        uses: actions/checkout@v4
+        with:
+          ref: no-art
+          path: src-no-art
+          lfs: true
+
+      - name: Cache Godot ${{ env.GODOT_VERSION }} & Export Templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/godot-bin
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-${{ env.GODOT_VERSION }}-stable-linux-x86_64-v1
+
+      - name: Install Godot ${{ env.GODOT_VERSION }} & Export Templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.cache/godot-bin"
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          TMP_DIR="$(mktemp -d)"
+
+          echo "Downloading Godot ${GODOT_VERSION}-stable editor..."
+          curl -fSL --retry 3 \
+            "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" \
+            -o "$TMP_DIR/godot.zip"
+          unzip -q "$TMP_DIR/godot.zip" -d "$TMP_DIR"
+          mv "$TMP_DIR/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$HOME/.cache/godot-bin/godot"
+          chmod +x "$HOME/.cache/godot-bin/godot"
+
+          echo "Downloading Godot ${GODOT_VERSION}-stable export templates..."
+          curl -fSL --retry 3 \
+            "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" \
+            -o "$TMP_DIR/templates.tpz"
+          unzip -q "$TMP_DIR/templates.tpz" -d "$TMP_DIR"
+          mv "$TMP_DIR/templates/"* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+          rm -rf "$TMP_DIR"
+
+      - name: Verify Godot installation
+        run: |
+          "$HOME/.cache/godot-bin/godot" --version
+          ls -la "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+
+      - name: Export main branch to _site/main
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/_site/main"
+          GODOT="$HOME/.cache/godot-bin/godot"
+          "$GODOT" --headless --path "$GITHUB_WORKSPACE/src-main" --import
+          "$GODOT" --headless --path "$GITHUB_WORKSPACE/src-main" --export-release "Web" "$GITHUB_WORKSPACE/_site/main/index.html"
+          test -f "$GITHUB_WORKSPACE/_site/main/index.html"
+          test -f "$GITHUB_WORKSPACE/_site/main/index.pck"
+          test -f "$GITHUB_WORKSPACE/_site/main/index.wasm"
+
+      - name: Export no-art branch to _site/no-art
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/_site/no-art"
+          GODOT="$HOME/.cache/godot-bin/godot"
+          if ! grep -q 'name="Web"' "$GITHUB_WORKSPACE/src-no-art/export_presets.cfg"; then
+            cp "$GITHUB_WORKSPACE/src-main/export_presets.cfg" "$GITHUB_WORKSPACE/src-no-art/export_presets.cfg"
+          fi
+          "$GODOT" --headless --path "$GITHUB_WORKSPACE/src-no-art" --import
+          "$GODOT" --headless --path "$GITHUB_WORKSPACE/src-no-art" --export-release "Web" "$GITHUB_WORKSPACE/_site/no-art/index.html"
+          test -f "$GITHUB_WORKSPACE/_site/no-art/index.html"
+          test -f "$GITHUB_WORKSPACE/_site/no-art/index.pck"
+          test -f "$GITHUB_WORKSPACE/_site/no-art/index.wasm"
+
+      - name: Assemble GitHub Pages root directory
+        run: |
+          set -euo pipefail
+          cp "$GITHUB_WORKSPACE/src-main/web/index.html" "$GITHUB_WORKSPACE/_site/index.html"
+          touch "$GITHUB_WORKSPACE/_site/.nojekyll"
+          ls -lh "$GITHUB_WORKSPACE/_site" "$GITHUB_WORKSPACE/_site/main" "$GITHUB_WORKSPACE/_site/no-art"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
