@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="12345"
+config/name="afterglow"
 run/main_scene="res://scenes/game_3d.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://bc12yqu177tfq"
 
 [autoload]
 

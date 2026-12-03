@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afterglow · 版本选择</title>
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --card-bg: rgba(18, 24, 34, 0.88);
+      --card-border: rgba(110, 155, 190, 0.25);
+      --card-hover: rgba(125, 195, 240, 0.65);
+      --text-main: #eaf2f8;
+      --text-muted: #93a4b5;
+      --accent-main: #5ac8fa;
+      --accent-proto: #a5b4fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(90, 200, 250, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-main);
+      border: 1px solid rgba(90, 200, 250, 0.35);
+      background: rgba(90, 200, 250, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 26px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-hover);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .branch-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .branch-main {
+      color: var(--accent-main);
+      background: rgba(90, 200, 250, 0.12);
+      border: 1px solid rgba(90, 200, 250, 0.3);
+    }
+
+    .branch-proto {
+      color: var(--accent-proto);
+      background: rgba(165, 180, 252, 0.12);
+      border: 1px solid rgba(165, 180, 252, 0.3);
+    }
+
+    .card h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.18s ease;
+    }
+
+    .card:hover .btn {
+      background: rgba(90, 200, 250, 0.18);
+      border-color: rgba(90, 200, 250, 0.45);
+    }
+
+    .controls {
+      background: rgba(18, 24, 34, 0.6);
+      border: 1px solid rgba(110, 155, 190, 0.16);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .controls strong {
+      color: var(--text-main);
+    }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Godot 4.6 Web Build</span>
+      <h1>AFTERGLOW</h1>
+      <p class="subtitle">请选择要运行的在线游戏版本（支持桌面端 Chrome / Edge / Firefox 浏览器）</p>
+    </header>
+
+    <section class="grid">
+      <a class="card" href="./main/">
+        <div>
+          <span class="branch-tag branch-main">branch: main</span>
+          <h2>完整美术版（Afterglow）</h2>
+          <p>包含完整角色与场景贴图、UI 图标、BGM 动态配乐以及开场动画。首次进入需下载约 150 MB 资源包，请稍候加载进度条完成。</p>
+        </div>
+        <div class="btn">
+          <span>进入 main 版本</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <a class="card" href="./no-art/">
+        <div>
+          <span class="branch-tag branch-proto">branch: no-art</span>
+          <h2>无美术原型版（No-Art）</h2>
+          <p>纯几何白盒玩法原型版本，不含美术贴图、配乐与开场视频。资源包体积极小，加载迅速，适合快速体验或对比底层核心机制。</p>
+        </div>
+        <div class="btn">
+          <span>进入 no-art 版本</span>
+          <span>→</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="controls">
+      <strong>基础操作说明：</strong>
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 ·
+      <kbd>Shift</kbd> 冲刺 ·
+      <kbd>鼠标左键</kbd> 射击 ·
+      <kbd>E</kbd> 交互/搜刮 ·
+      <kbd>Q</kbd> 发射撤离信号弹 ·
+      <kbd>B</kbd> 背包 ·
+      <kbd>1</kbd>~<kbd>8</kbd> 快捷栏 ·
+      <kbd>ESC</kbd> 暂停
+    </section>
+  </main>
+</body>
+</html>
