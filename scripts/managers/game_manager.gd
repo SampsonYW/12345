@@ -38,7 +38,19 @@ var ui_blocking_input: bool = false
 
 var zone_erosion_multiplier: float = 1.0
 
+const DEFAULT_CJK_FONT_PATH := "res://resources/fonts/NotoSansCJKsc-Regular.otf"
+
 var _last_tier: int = 0
+
+
+func _enter_tree() -> void:
+	if ResourceLoader.exists(DEFAULT_CJK_FONT_PATH):
+		var cjk_font: Font = load(DEFAULT_CJK_FONT_PATH)
+		if cjk_font != null:
+			ThemeDB.fallback_font = cjk_font
+			var project_theme := ThemeDB.get_project_theme()
+			if project_theme != null:
+				project_theme.default_font = cjk_font
 
 
 func _process(delta: float) -> void:

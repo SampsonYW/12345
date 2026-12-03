@@ -31,6 +31,10 @@ window/stretch/mode="canvas_items"
 
 project/assembly_name="12345"
 
+[gui]
+
+theme/custom_font="res://resources/fonts/NotoSansCJKsc-Regular.otf"
+
 [input]
 
 move_left={
